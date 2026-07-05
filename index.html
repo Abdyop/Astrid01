@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Flower, CSS + JS</title>
+  <link rel="stylesheet" href="https://public.codepenassets.com/css/reset-2.0.min.css">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<body>
+<div id="main-content">
+  <div class="container" id="start-btn-container">
+    <button id="start-btn" class="button"></button>
+  </div>
+  <audio id="bg-music" src="musica/Count on me- Bruno Mars (español e inglés).mp3" preload="none"></audio>
+  <canvas id="galaxy-canvas" style="display:none;opacity:0;will-change:opacity;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:10;"></canvas>
+  <div class="wrapper" style="display:none;">
+      <div class="flower"></div>
+  </div>
+  <div class="flower-message" style="display:none;"></div>
+
+  <div id="photo-gallery" class="photo-gallery" aria-hidden="true">
+    <img class="memory-photo" data-index="0" src="images/foto1.jpg" alt="">
+    <img class="memory-photo" data-index="1" src="images/foto2.jpg" alt="">
+    <img class="memory-photo" data-index="2" src="images/foto3.jpg" alt="">
+    <img class="memory-photo" data-index="3" src="images/foto4.jpg" alt="">
+  </div>
+
+  <div id="astrid-name" class="astrid-name">
+    <div class="crown">
+      <svg class="crown-svg" viewBox="0 0 100 70" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="crownGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fff3b0"/>
+            <stop offset="50%" stop-color="#ffd76b"/>
+            <stop offset="100%" stop-color="#f7b733"/>
+          </linearGradient>
+        </defs>
+        <polygon points="5,60 5,28 25,42 50,10 75,42 95,28 95,60"
+                 fill="url(#crownGradient)" stroke="#b8860b" stroke-width="1.5" stroke-linejoin="round"/>
+        <rect x="5" y="58" width="90" height="9" rx="2" fill="url(#crownGradient)" stroke="#b8860b" stroke-width="1.5"/>
+        <circle cx="5" cy="28" r="5" fill="#fff3b0" stroke="#b8860b" stroke-width="1"/>
+        <circle cx="50" cy="10" r="5.5" fill="#fff3b0" stroke="#b8860b" stroke-width="1"/>
+        <circle cx="95" cy="28" r="5" fill="#fff3b0" stroke="#b8860b" stroke-width="1"/>
+        <circle cx="30" cy="45" r="3" fill="#ffb6d9"/>
+        <circle cx="50" cy="50" r="3.4" fill="#ffb6d9"/>
+        <circle cx="70" cy="45" r="3" fill="#ffb6d9"/>
+      </svg>
+      <span class="crown-sparkle cs1">&#10022;</span>
+      <span class="crown-sparkle cs2">&#10022;</span>
+      <span class="crown-sparkle cs3">&#10022;</span>
+    </div>
+    <div class="name-wrap">
+      <span class="name-sparkle ns1">&#10022;</span>
+      <span class="astrid-text">Astrid</span>
+      <span class="name-sparkle ns2">&#10022;</span>
+    </div>
+  </div>
+</div>
+<style>
+/* Eliminado keyframes spin: no se usa loader */
+
+/* ===== Galería de fotos que aparecen/desaparecen con la música ===== */
+.photo-gallery{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100vh;
+  pointer-events:none;
+  z-index:6;
+}
+.memory-photo{
+  position:absolute;
+  max-width:min(42vw,240px);
+  max-height:min(42vw,240px);
+  width:auto;
+  height:auto;
+  object-fit:cover;
+  border-radius:14px;
+  border:3px solid rgba(255,255,255,0.85);
+  box-shadow:0 0 25px rgba(255,182,213,0.55), 0 0 6px rgba(255,255,255,0.6);
+  opacity:0;
+  transform:scale(0.85);
+  transition:opacity 1.6s ease, transform 1.6s ease;
+  will-change:opacity, transform;
+}
+.memory-photo.show{
+  opacity:0.95;
+  transform:scale(1);
+}
+
+/* ===== Nombre "Astrid" con coronita brillante ===== */
+.astrid-name{
+  position:fixed;
+  left:50%;
+  bottom:6vh;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  z-index:30;
+  opacity:0;
+  pointer-events:none;
+  transition:opacity 1.8s ease;
+}
+.astrid-name.show{
+  opacity:1;
+}
+.crown{
+  position:relative;
+  width:min(20vw,110px);
+  margin-bottom:0.3em;
+  animation:crownGlow 2.2s ease-in-out infinite;
+}
+.crown-svg{
+  display:block;
+  width:100%;
+  height:auto;
+  filter:drop-shadow(0 0 6px #ffd76b) drop-shadow(0 0 14px #fff3b0);
+}
+.crown-sparkle{
+  position:absolute;
+  font-size:0.9rem;
+  color:#fff6c8;
+  text-shadow:0 0 6px #ffe27a,0 0 12px #fff;
+  animation:sparkleTwinkle 1.6s ease-in-out infinite;
+}
+.crown-sparkle.cs1{top:-10px;left:-14px;animation-delay:0s;}
+.crown-sparkle.cs2{top:-16px;right:-16px;animation-delay:0.5s;}
+.crown-sparkle.cs3{bottom:-4px;left:50%;animation-delay:1s;}
+.name-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:0.35em;
+}
+.astrid-text{
+  font-family:'Brush Script MT','Segoe Script',cursive;
+  font-style:italic;
+  font-size:2.6rem;
+  background:linear-gradient(90deg,#ffd76b,#fff3b0,#ffb6d9,#ffd76b);
+  background-size:300% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  text-shadow:0 0 18px rgba(255,215,107,0.55);
+  animation:shimmer 3.5s linear infinite;
+}
+.name-sparkle{
+  font-size:1.1rem;
+  color:#fff6c8;
+  text-shadow:0 0 6px #ffe27a,0 0 12px #fff;
+  animation:sparkleTwinkle 1.4s ease-in-out infinite;
+}
+.name-sparkle.ns2{animation-delay:0.7s;}
+
+@keyframes crownGlow{
+  0%,100%{filter:drop-shadow(0 0 6px #ffd76b) drop-shadow(0 0 14px #fff3b0);}
+  50%{filter:drop-shadow(0 0 14px #fff3b0) drop-shadow(0 0 26px #ffe9a8);}
+}
+@keyframes sparkleTwinkle{
+  0%,100%{opacity:0.25;transform:scale(0.8);}
+  50%{opacity:1;transform:scale(1.15);}
+}
+@keyframes shimmer{
+  0%{background-position:0% 50%;}
+  100%{background-position:300% 50%;}
+}
+</style>
+<!-- partial -->
+<script src="js/main.js" defer></script>
+
+</body>
+</html>
